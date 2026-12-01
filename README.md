@@ -123,9 +123,84 @@ El diseño se realizará una vez concretados los requisitos y el alcance funcion
 
 La documentación correspondiente se incorporará en `docs/database.md`.
 
+
+
 ## 7. Instalación y configuración
 
-Las instrucciones definitivas de instalación se publicarán después de seleccionar las tecnologías y definir el entorno de desarrollo.
+### Requisitos previos
+
+- Git.
+- Python 3.11 o superior (entorno validado con Python 3.13).
+- MySQL Server.
+- MySQL Workbench (opcional).
+
+### Clonar el repositorio
+
+```bash
+git clone https://github.com/josegalindo-aidev/F5-Sistema-Gestion-Personalizado.git
+cd F5-Sistema-Gestion-Personalizado
+```
+
+### Crear el entorno virtual
+
+```bash
+python -m venv .venv
+```
+
+Activación en Windows PowerShell:
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+Activación en Git Bash (Windows):
+
+```bash
+source .venv/Scripts/activate
+```
+
+### Instalar el proyecto y sus dependencias
+
+```bash
+python -m pip install -e .
+```
+
+La instalación en modo editable permite importar los módulos del paquete `restaurante` sin configurar manualmente `PYTHONPATH`.
+
+Las dependencias también se encuentran documentadas en `requirements.txt`.
+
+### Configurar las variables de entorno
+
+En Windows PowerShell:
+
+```powershell
+Copy-Item .env.example .env
+```
+
+En Git Bash:
+
+```bash
+cp .env.example .env
+```
+
+Completar el archivo `.env` con las credenciales locales de MySQL:
+
+- `DB_HOST`
+- `DB_PORT`
+- `DB_USER`
+- `DB_PASSWORD`
+- `DB_NAME`
+
+El archivo `.env` es privado y no debe subirse al repositorio.
+
+### Inicializar la base de datos
+
+Para una instalación nueva, revisar y ejecutar los siguientes scripts en MySQL:
+
+1. `database/schema.sql`
+2. `database/seed.sql`
+
+Si la base de datos ya existe y contiene datos, no volver a ejecutar los scripts sin comprobar previamente sus efectos y realizar una copia de seguridad.
 
 ### Requisitos previos
 
@@ -149,10 +224,68 @@ Los pasos para crear el entorno, instalar dependencias y configurar las variable
 
 Los secretos, contraseñas y credenciales deberán mantenerse fuera del repositorio. Cuando corresponda, se proporcionará un archivo `.env.example` con las variables necesarias y sin valores sensibles.
 
+
+
 ## 8. Ejecución del proyecto
 
-El comando de arranque y las instrucciones de ejecución se documentarán cuando esté implementada la aplicación y se haya elegido la tecnología correspondiente.
+### Ejecución y comprobación del Backend
 
+El Backend puede utilizarse de forma independiente mientras se desarrolla la API y la interfaz de usuario.
+
+Desde la raíz del proyecto, con el entorno virtual activado:
+
+```bash
+python
+```
+
+Ejemplo de uso:
+
+```python
+from restaurante.repositories import (
+    ver_platos,
+    ver_menus,
+    ver_clientes,
+    ver_empleados,
+    ver_pedidos,
+    ver_pagos
+)
+
+print(ver_platos())
+print(ver_menus())
+print(ver_clientes())
+print(ver_empleados())
+print(ver_pedidos())
+print(ver_pagos())
+```
+
+### Módulos disponibles
+
+| Módulo | Responsabilidad |
+|---|---|
+| `core/config.py` | Configuración centralizada. |
+| `core/exceptions.py` | Excepciones personalizadas. |
+| `core/authentication.py` | Autenticación y gestión de contraseñas mediante Argon2. |
+| `database/connection.py` | Conexión con MySQL. |
+| `repositories/platos.py` | Gestión de platos. |
+| `repositories/menus.py` | Gestión de menús. |
+| `repositories/clientes.py` | Gestión de clientes. |
+| `repositories/empleados.py` | Gestión de empleados. |
+| `repositories/usuarios.py` | Gestión de usuarios. |
+| `repositories/pedidos.py` | Gestión de pedidos. |
+| `repositories/pagos.py` | Gestión de pagos. |
+| `repositories/caja.py` | Cierre de caja. |
+| `repositories/exportacion.py` | Exportación de datos. |
+
+### Estado de validación
+
+- Conexión con MySQL: verificada.
+- Importación de los módulos del Backend: verificada.
+- Instalación en modo editable: verificada.
+- Consultas de platos, menús, clientes, empleados, pedidos y pagos: verificadas.
+- Validación completa de las operaciones de escritura, autenticación y escenarios de error: pendiente.
+- Inicialización desde cero de la base de datos en el entorno de otros integrantes: pendiente de validación.
+
+La ejecución de la API y de la interfaz de usuario se documentará conforme avance su integración.
 ## 9. Pruebas y calidad
 
 El equipo establecerá una estrategia de pruebas automatizadas coherente con la arquitectura y las tecnologías seleccionadas.
