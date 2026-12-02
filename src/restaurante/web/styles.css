@@ -1,0 +1,479 @@
+/* ============================================================
+   FRONTEND - USER INTERFACE STYLES
+   ============================================================
+
+   OBJECTIVE:
+
+   Define the visual design of the restaurant interface.
+
+   This file controls the appearance of the HTML elements
+   defined in index.html.
+
+   RESPONSIBILITIES:
+
+   1. Define the application colors.
+   2. Configure typography.
+   3. Organize the page layout.
+   4. Style buttons and search filters.
+   5. Improve the presentation of tables.
+   6. Adapt the interface to different screen sizes.
+
+   IMPORTANT:
+
+   CSS only controls the visual appearance.
+
+   It does not send HTTP requests.
+   It does not connect to the database.
+   It does not contain business logic.
+
+   The visual design can be modified without changing
+   the API or Backend implementation.
+
+   ============================================================ */
+
+
+/* ============================================================
+   1. DESIGN VARIABLES
+   ============================================================
+
+   Define the application colors in a single place
+   to maintain a consistent visual appearance.
+
+   To change the general design, modify these variables
+   instead of searching for individual colors throughout
+   the entire CSS file.
+
+   Example:
+
+   Changing --color-principal will update all elements
+   that use this variable.
+
+   ============================================================ */
+
+:root {
+    --color-principal: #243447;
+    --color-secundario: #34495e;
+    --color-fondo: #f4f6f8;
+    --color-blanco: #ffffff;
+    --color-texto: #263238;
+    --color-borde: #dce1e6;
+    --color-exito: #218838;
+    --color-error: #c62828;
+}
+
+
+/* ============================================================
+   2. GENERAL CONFIGURATION
+   ============================================================
+
+   Apply common styles to the entire web page.
+
+   box-sizing:
+       Simplifies the calculation of element dimensions.
+
+   margin:
+       Controls the external spacing of an element.
+
+   font-family:
+       Defines the font used throughout the page.
+
+   background-color:
+       Defines the background color.
+
+   color:
+       Defines the text color.
+
+   ============================================================ */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+}
+
+
+/* ============================================================
+   3. PAGE HEADER
+   ============================================================
+
+   The header displays the restaurant name and the
+   functionality currently available to the user.
+
+   Padding creates internal space between the content
+   and the edges of the header.
+
+   ============================================================ */
+
+header {
+    background-color: var(--color-principal);
+    color: var(--color-blanco);
+    padding: 25px;
+}
+
+header h1 {
+    margin: 0;
+}
+
+header p {
+    margin-bottom: 0;
+}
+
+
+/* ============================================================
+   4. MAIN CONTENT
+   ============================================================
+
+   Limit the maximum width of the main content
+   and center it horizontally on the screen.
+
+   max-width:
+       Prevents the content from becoming excessively wide.
+
+   margin: 25px auto:
+       Centers the main content horizontally.
+
+   ============================================================ */
+
+main {
+    max-width: 1200px;
+    margin: 25px auto;
+    padding: 20px;
+}
+
+section {
+    margin-bottom: 25px;
+}
+
+
+/* ============================================================
+   5. SEARCH FILTERS
+   ============================================================
+
+   Style the section containing the search parameters
+   that will be sent to the GET /platos endpoint.
+
+   This section contains:
+
+   - Dish category.
+   - Availability.
+   - Number of results per page.
+   - Search button.
+
+   IMPORTANT:
+
+   CSS only controls the appearance of these elements.
+
+   JavaScript will read their values and communicate
+   with the API.
+
+   ============================================================ */
+
+.filtros {
+    background-color: var(--color-blanco);
+    padding: 20px;
+    border-radius: 8px;
+    border: 1px solid var(--color-borde);
+}
+
+label {
+    display: inline-block;
+    margin: 10px 5px;
+    font-weight: bold;
+}
+
+select {
+    padding: 10px;
+    margin: 5px;
+    border: 1px solid var(--color-borde);
+    border-radius: 5px;
+    background-color: var(--color-blanco);
+    font-size: 14px;
+}
+
+
+/* ============================================================
+   6. BUTTONS
+   ============================================================
+
+   All buttons share a common visual style.
+
+   cursor: pointer:
+       Indicates that the user can click the button.
+
+   hover:
+       Changes the button appearance when the user
+       moves the mouse over it.
+
+   disabled:
+       Indicates that the button is currently unavailable.
+
+   JavaScript will control when the pagination buttons
+   should be enabled or disabled.
+
+   ============================================================ */
+
+button {
+    background-color: var(--color-principal);
+    color: var(--color-blanco);
+    padding: 10px 18px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+button:hover:not(:disabled) {
+    background-color: var(--color-secundario);
+}
+
+button:disabled {
+    background-color: #b0bec5;
+    cursor: not-allowed;
+}
+
+
+/* ============================================================
+   7. RESULTS TABLE
+   ============================================================
+
+   The table displays the records received from the API.
+
+   HTML defines the table structure.
+
+   JavaScript generates the rows dynamically.
+
+   CSS controls the visual appearance of the table.
+
+   overflow-x: auto:
+       Allows horizontal scrolling when the table
+       is wider than the available screen space.
+
+   border-collapse:
+       Combines adjacent table borders.
+
+   ============================================================ */
+
+.resultados {
+    background-color: var(--color-blanco);
+    padding: 20px;
+    border-radius: 8px;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th {
+    background-color: var(--color-principal);
+    color: var(--color-blanco);
+    text-align: left;
+}
+
+th,
+td {
+    padding: 12px;
+    border-bottom: 1px solid var(--color-borde);
+}
+
+
+/* Alternate the background color of table rows
+   to make the results easier to read. */
+
+tbody tr:nth-child(even) {
+    background-color: #f8f9fa;
+}
+
+
+/* Highlight a row when the user moves the mouse over it. */
+
+tbody tr:hover {
+    background-color: #edf2f7;
+}
+
+
+/* ============================================================
+   8. AVAILABILITY STATUS
+   ============================================================
+
+   JavaScript will assign these CSS classes according
+   to the availability value received from the API.
+
+   disponible = 1:
+       Green text.
+
+   disponible = 0:
+       Red text.
+
+   IMPORTANT:
+
+   CSS does not determine whether a dish is available.
+
+   The actual availability comes from the Backend.
+
+   CSS only changes how that information is displayed.
+
+   ============================================================ */
+
+.disponible {
+    color: var(--color-exito);
+    font-weight: bold;
+}
+
+.no-disponible {
+    color: var(--color-error);
+    font-weight: bold;
+}
+
+
+/* ============================================================
+   9. APPLICATION MESSAGES
+   ============================================================
+
+   Display information about the current query.
+
+   Examples:
+
+   - Loading data.
+   - Query completed successfully.
+   - No records found.
+   - Invalid parameters.
+   - Server error.
+
+   JavaScript will update the message content
+   and assign the appropriate CSS class.
+
+   ============================================================ */
+
+#mensaje {
+    min-height: 20px;
+}
+
+#total {
+    font-weight: bold;
+}
+
+.error {
+    color: var(--color-error);
+}
+
+.exito {
+    color: var(--color-exito);
+}
+
+
+/* ============================================================
+   10. PAGINATION
+   ============================================================
+
+   Organize the Previous and Next buttons together
+   with the current page number.
+
+   display: flex:
+       Places the elements in a flexible layout.
+
+   justify-content: center:
+       Centers the elements horizontally.
+
+   align-items: center:
+       Aligns the elements vertically.
+
+   gap:
+       Defines the space between elements.
+
+   ============================================================ */
+
+.paginacion {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+}
+
+
+/* ============================================================
+   11. PAGE FOOTER
+   ============================================================
+
+   Display general project information at the bottom
+   of the web page.
+
+   ============================================================ */
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #64748b;
+}
+
+
+/* ============================================================
+   12. RESPONSIVE DESIGN
+   ============================================================
+
+   Adapt the interface to smaller screens,
+   such as mobile phones.
+
+   @media allows us to apply specific CSS rules
+   depending on the screen size.
+
+   When the screen width is 600 pixels or less:
+
+   - Reduce the spacing around the main content.
+   - Display search filters vertically.
+   - Make buttons and selectors use the available width.
+   - Reduce the internal spacing of table cells.
+
+   ============================================================ */
+
+@media (max-width: 600px) {
+
+    main {
+        padding: 10px;
+    }
+
+    .filtros label,
+    .filtros select,
+    .filtros button {
+        display: block;
+        width: 100%;
+        margin: 10px 0;
+    }
+
+    th,
+    td {
+        padding: 8px;
+    }
+
+}
+
+
+/* ============================================================
+   13. FUTURE IMPROVEMENTS - TODO
+   ============================================================
+
+   The Frontend developer can extend this stylesheet
+   when implementing additional functionalities.
+
+   Possible improvements:
+
+   - Navigation menu.
+   - Login page.
+   - Customer interface.
+   - Employee interface.
+   - Menu cards.
+   - Shopping cart.
+   - Order status indicators.
+   - Payment forms.
+   - Administrative dashboard.
+
+   Maintain a consistent visual design throughout
+   the different pages of the application.
+
+   ============================================================ */
