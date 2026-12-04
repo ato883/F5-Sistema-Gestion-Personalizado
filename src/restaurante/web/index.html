@@ -1,374 +1,314 @@
-<!-- =======================================================
-     FRONTEND - DISH CONSULTATION INTERFACE
-     =======================================================
-
-     OBJECTIVE:
-
-     Create a graphical user interface that allows users
-     to view the dishes registered in the restaurant.
-
-     This file defines the structure of the web page.
-
-     RESPONSIBILITIES OF EACH FILE:
-
-     index.html:
-         Defines the structure of the web page.
-
-     styles.css:
-         Defines the visual design and appearance.
-
-     app.js:
-         Handles user events, sends HTTP requests
-         to the API and displays the results.
-
-     COMMUNICATION FLOW:
-
-     User
-         ↓
-     HTML / JavaScript
-         ↓ HTTP request
-     API (FastAPI)
-         ↓
-     Backend
-         ↓
-     MySQL database
-
-     IMPORTANT:
-
-     The Frontend must not connect directly to MySQL
-     or execute SQL queries.
-
-     All communication with the Backend must take place
-     through the API endpoints.
-
-     ======================================================= -->
 
 <!DOCTYPE html>
-
 <html lang="es">
 
 <head>
-
-    <!-- ===================================================
-         1. GENERAL PAGE CONFIGURATION
-         =================================================== -->
-
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <!-- Allows the page to adapt to different screen sizes. -->
+    <title>Restaurant Management System</title>
 
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-
-    <title>Restaurante Autoservicio - Platos</title>
-
-    <!-- Connect the HTML file to the CSS stylesheet. -->
-
-    <link rel="stylesheet" href="/web/styles.css">
-
+    <link rel="stylesheet" href="/web/home.css">
 </head>
 
 <body>
 
-    <!-- ===================================================
-         2. PAGE HEADER
-         ===================================================
+    <div class="app-layout">
 
-         Displays the name of the restaurant and the
-         functionality currently available to the user.
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
 
-         =================================================== -->
+            <div class="brand">
+                <h2>🍽 Restaurante</h2>
+                <p>Sistema de Gestión</p>
+            </div>
 
-    <header>
+            <nav aria-label="Navegación principal">
 
-        <h1>Restaurante Autoservicio</h1>
+                <p class="nav-title">Principal</p>
 
-        <p>Consulta de platos</p>
+                <a href="/web/" aria-current="page">
+                    🏠 Inicio
+                </a>
 
-    </header>
+                <p class="nav-title">Gestión del restaurante</p>
 
+                <a href="/web/platos.html">
+                    🍲 Platos
+                </a>
 
-    <main>
+                <a href="/web/menus.html">
+                    📋 Menús
+                </a>
 
-        <!-- ===============================================
-             3. SEARCH FILTERS
-             ===============================================
+                <span>👥 Clientes · Próximamente</span>
 
-             The values selected by the user will be
-             sent to the API through JavaScript.
+                <span>🛒 Pedidos · Próximamente</span>
 
-             The id attributes allow JavaScript to locate
-             and access these HTML elements from app.js.
+                <span>💳 Pagos · Próximamente</span>
 
-             IMPORTANT:
+                <p class="nav-title">Administración</p>
 
-             The parameter values must match the values
-             accepted by the API and the Backend.
+                <span>👨‍🍳 Empleados · Próximamente</span>
 
-             =============================================== -->
+                <span>🔐 Usuarios · Próximamente</span>
 
-        <section class="filtros">
+                <span>📊 Dashboard · Próximamente</span>
 
-            <h2>Filtros de búsqueda</h2>
+                <span>💰 Cierre de caja · Próximamente</span>
 
-            <!-- Filter dishes by category. -->
+            </nav>
 
-            <label for="tipo">Tipo de plato:</label>
+        </aside>
 
-            <select id="tipo">
 
-                <!-- An empty value means no filter. -->
+        <!-- MAIN CONTENT -->
+        <div class="main-content">
 
-                <option value="">Todos</option>
+            <!-- TOP BAR -->
+            <header class="topbar">
 
-                <option value="entrante">Entrante</option>
+                <div>
+                    <h1>Panel principal</h1>
+                    <p>Restaurant Management System</p>
+                </div>
 
-                <option value="principal">Principal</option>
+                <div>
+                    <strong>Proyecto Factoría F5</strong>
+                </div>
 
-                <option value="postre">Postre</option>
+            </header>
 
-                <option value="bebida">Bebida</option>
 
-            </select>
+            <!-- PAGE CONTENT -->
+            <main class="content">
 
+                <!-- WELCOME -->
+                <section class="welcome">
 
-            <!-- Filter dishes by availability.
+                    <h2>Bienvenido al Sistema de Gestión</h2>
 
-                 1 = Available.
-                 0 = Not available.
-                 Empty value = All dishes.
-            -->
+                    <p>
+                        Gestiona las operaciones de tu restaurante
+                        desde una única plataforma.
 
-            <label for="disponible">Disponibilidad:</label>
+                        Consulta platos y menús, y accede a las
+                        diferentes funcionalidades del sistema.
+                    </p>
 
-            <select id="disponible">
+                    <div class="welcome-actions">
 
-                <option value="">Todos</option>
+                        <a href="/web/platos.html" class="action-button">
+                            Consultar platos
+                        </a>
 
-                <option value="1">Disponible</option>
+                        <a href="/web/menus.html"
+                           class="action-button secondary">
+                            Consultar menús
+                        </a>
 
-                <option value="0">No disponible</option>
+                    </div>
 
-            </select>
+                </section>
 
 
-            <!-- Maximum number of records per page.
+                <!-- AVAILABLE MODULES -->
+                <section>
 
-                 This value corresponds to the limit
-                 parameter of the GET /platos endpoint.
-            -->
+                    <div class="section-heading">
 
-            <label for="limit">Resultados por página:</label>
+                        <h2>Módulos disponibles</h2>
 
-            <select id="limit">
+                        <p>
+                            Selecciona una funcionalidad para comenzar.
+                        </p>
 
-                <option value="5">5</option>
+                    </div>
 
-                <option value="10" selected>10</option>
 
-            </select>
+                    <div class="feature-grid">
 
+                        <!-- DISHES -->
+                        <a href="/web/platos.html" class="feature-card">
 
-            <!-- Search button.
+                            <img
+                                class="feature-image"
+                                src="https://images.unsplash.com/photo-1777502371931-d1c137fa9f44?auto=format&fit=crop&w=1000&q=80"
+                                alt="Restaurant dishes"
+                                loading="lazy"
+                            >
 
-                 JavaScript will listen for the click event
-                 and send the corresponding HTTP request.
-            -->
+                            <h3>Gestión de platos</h3>
 
-            <button id="btn-consultar" type="button">
+                            <p>
+                                Consulta los platos registrados,
+                                sus categorías, precios y disponibilidad.
+                            </p>
 
-                Consultar
+                            <span class="feature-link">
+                                Abrir módulo →
+                            </span>
 
-            </button>
+                        </a>
 
-        </section>
 
+                        <!-- MENUS -->
+                        <a href="/web/menus.html" class="feature-card">
 
-        <!-- ===============================================
-             4. MESSAGES AND QUERY STATUS
-             ===============================================
+                            <img
+                                class="feature-image"
+                                src="https://images.unsplash.com/photo-1772494048070-9fd1d7aa3fde?auto=format&fit=crop&w=1000&q=80"
+                                alt="Italian restaurant menu"
+                                loading="lazy"
+                            >
+                            
+                            <h3>Gestión de menús</h3>
 
-             JavaScript will update these elements according
-             to the response received from the API.
+                            <p>
+                                Consulta los menús del restaurante
+                                y sus cuatro componentes.
+                            </p>
 
-             mensaje:
-                 Displays loading, success or error messages.
+                            <span class="feature-link">
+                                Abrir módulo →
+                            </span>
 
-             total:
-                 Displays the total number of records
-                 matching the search filters.
+                        </a>
 
-             =============================================== -->
+                    </div>
 
-        <section>
+                </section>
 
-            <p id="mensaje" role="status"></p>
 
-            <p id="total"></p>
+                <!-- FUTURE MODULES -->
+                <section>
 
-        </section>
+                    <div class="section-heading">
 
+                        <h2>Próximas funcionalidades</h2>
 
-        <!-- ===============================================
-             5. RESULTS TABLE
-             ===============================================
+                        <p>
+                            Estos módulos se incorporarán
+                            gradualmente durante el desarrollo.
+                        </p>
 
-             The table header is static.
+                    </div>
 
-             The content of tbody will be generated
-             dynamically by JavaScript.
 
-             Do not write dish records manually in HTML.
+                    <div class="feature-grid">
 
-             All records must come from the API response.
+                        <div class="future-card">
 
-             EXPECTED DATA FIELDS:
+                            <h3>👥 Clientes</h3>
 
-             plato_id
-             nombre_plato
-             tipo
-             precio
-             disponible
+                            <p>
+                                Registro y gestión de clientes.
+                            </p>
 
-             =============================================== -->
+                            <span class="future-badge">
+                                Próximamente
+                            </span>
 
-        <section class="resultados">
+                        </div>
 
-            <h2>Listado de platos</h2>
 
-            <table>
+                        <div class="future-card">
 
-                <thead>
+                            <h3>🛒 Pedidos</h3>
 
-                    <tr>
+                            <p>
+                                Creación, consulta y seguimiento
+                                de pedidos.
+                            </p>
 
-                        <th>ID</th>
+                            <span class="future-badge">
+                                Próximamente
+                            </span>
 
-                        <th>Nombre</th>
+                        </div>
 
-                        <th>Tipo</th>
 
-                        <th>Precio</th>
+                        <div class="future-card">
 
-                        <th>Disponible</th>
+                            <h3>💳 Pagos</h3>
 
-                    </tr>
+                            <p>
+                                Registro y consulta de pagos.
+                            </p>
 
-                </thead>
+                            <span class="future-badge">
+                                Próximamente
+                            </span>
 
-                <tbody id="tabla-platos">
+                        </div>
 
-                    <!-- JavaScript will insert the rows
-                         received from the API here. -->
 
-                </tbody>
+                        <div class="future-card">
 
-            </table>
+                            <h3>👨‍🍳 Empleados</h3>
 
-        </section>
+                            <p>
+                                Gestión de empleados y personal.
+                            </p>
 
+                            <span class="future-badge">
+                                Próximamente
+                            </span>
 
-        <!-- ===============================================
-             6. PAGINATION CONTROLS
-             ===============================================
+                        </div>
 
-             JavaScript will modify the offset parameter
-             to retrieve different pages of results.
 
-             Example:
+                        <div class="future-card">
 
-             Page 1:
-                 limit = 10
-                 offset = 0
+                            <h3>🔐 Usuarios</h3>
 
-             Page 2:
-                 limit = 10
-                 offset = 10
+                            <p>
+                                Gestión de cuentas, roles
+                                y autenticación.
+                            </p>
 
-             The buttons are initially disabled.
+                            <span class="future-badge">
+                                Próximamente
+                            </span>
 
-             JavaScript will enable or disable them
-             depending on the available results.
+                        </div>
 
-             =============================================== -->
 
-        <section class="paginacion">
+                        <div class="future-card">
 
-            <button id="btn-anterior" type="button" disabled>
+                            <h3>📊 Administración</h3>
 
-                Anterior
+                            <p>
+                                Informes, estadísticas
+                                y cierre de caja.
+                            </p>
 
-            </button>
+                            <span class="future-badge">
+                                Próximamente
+                            </span>
 
-            <span id="pagina">Página 1</span>
+                        </div>
 
-            <button id="btn-siguiente" type="button" disabled>
+                    </div>
 
-                Siguiente
+                </section>
 
-            </button>
+            </main>
 
-        </section>
 
+            <!-- FOOTER -->
+            <footer>
 
-        <!-- ===============================================
-             7. FUTURE FUNCTIONALITIES - TODO
-             ===============================================
+                <p>
+                    Restaurant Management System |
+                    Proyecto Equipo 2 - Factoría F5
+                </p>
 
-             The following functionalities are pending:
+            </footer>
 
-             - Menu consultation.
-             - Customer interface.
-             - Employee interface.
-             - Order management.
-             - Payment management.
-             - User login.
-             - Order history.
-             - Daily cash register closing for administrators.
+        </div>
 
-             These functionalities should be implemented
-             gradually as the corresponding API endpoints
-             become available.
-
-             Use the dish consultation interface as
-             a reference when developing new pages.
-
-             =============================================== -->
-
-    </main>
-
-
-    <!-- ===================================================
-         8. PAGE FOOTER
-         =================================================== -->
-
-    <footer>
-
-        <p>Proyecto Equipo 2 - Factoría F5</p>
-
-    </footer>
-
-
-    <!-- ===================================================
-         9. CONNECTION WITH JAVASCRIPT
-         ===================================================
-
-         Load app.js after the HTML elements.
-
-         This allows JavaScript to access the elements
-         that have already been loaded by the browser.
-
-         IMPORTANT:
-
-         HTML only defines the structure.
-
-         JavaScript is responsible for sending HTTP requests
-         and updating the content of the page.
-
-         =================================================== -->
-
-    <script src="/web/app.js"></script>
+    </div>
 
 </body>
-
 </html>

@@ -477,3 +477,33 @@ footer {
    the different pages of the application.
 
    ============================================================ */
+
+
+/* =========================================
+   DISH PHOTOGRAPHS
+   ========================================= */
+
+.imagen-plato {
+    display: block;
+    width: 85px;
+    height: 65px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid var(--color-borde);
+    margin: auto;
+}
+
+/* Align the photo vertically inside the table */
+
+.resultados td {
+    vertical-align: middle;
+}
+
+/* Responsive images */
+
+@media (max-width: 600px) {
+    .imagen-plato {
+        width: 65px;
+        height: 55px;
+    }
+}

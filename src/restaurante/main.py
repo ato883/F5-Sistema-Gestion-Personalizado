@@ -38,14 +38,13 @@ from fastapi import FastAPI
 from pathlib import Path
 from fastapi.staticfiles import StaticFiles
 
-
 # Importamos el router que contiene los endpoints de platos.
 #
 # Utilizamos un alias para distinguirlo de los futuros
 # routers de menús, clientes, pedidos, pagos, etc.
 
 from restaurante.api.routes.platos import router as platos_router
-
+from restaurante.api.routes.menus import router as menus_router
 
 # ============================================================
 # 2. CREAR Y CONFIGURAR LA APLICACIÓN
@@ -91,6 +90,7 @@ def create_app() -> FastAPI:
     # no estarán disponibles al iniciar el servidor.
 
     app.include_router(platos_router)
+    app.include_router(menus_router)
         # --------------------------------------------------------
     # FRONTEND - STATIC FILES CONFIGURATION
     # --------------------------------------------------------

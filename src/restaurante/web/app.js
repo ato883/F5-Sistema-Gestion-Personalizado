@@ -62,6 +62,27 @@
 
 const API_PLATOS = "/platos";
 
+// Map each database dish ID to its local photograph.
+
+const IMAGENES_PLATOS = {
+    1: "/web/images/platos/1-ensalada.jpg",
+    2: "/web/images/platos/2-patatas.jpg",
+    3: "/web/images/platos/3-croquetas.jpg",
+    4: "/web/images/platos/4-gazpacho.jpg",
+    5: "/web/images/platos/5-hamburguesa.jpg",
+    6: "/web/images/platos/6-pizza.jpg",
+    7: "/web/images/platos/7-pollo.jpg",
+    8: "/web/images/platos/8-pasta.jpg",
+    9: "/web/images/platos/9-helado.jpg",
+    10: "/web/images/platos/10-flan.jpg",
+    11: "/web/images/platos/11-tarta-chocolate.jpg",
+    12: "/web/images/platos/12-yogur.jpg",
+    13: "/web/images/platos/13-agua.jpg",
+    14: "/web/images/platos/14-coca-cola.jpg",
+    15: "/web/images/platos/15-fanta.jpg",
+    16: "/web/images/platos/16-zumo-naranja.jpg"
+};
+
 
 // ============================================================
 // 2. ACCESS HTML ELEMENTS
@@ -313,6 +334,39 @@ function crearCelda(fila, valor, clase = "") {
 //
 // ============================================================
 
+
+// Create the photograph cell for each dish.
+
+function crearCeldaImagen(fila, plato) {
+
+    const celda = document.createElement("td");
+
+    const rutaImagen = IMAGENES_PLATOS[plato.plato_id];
+
+    if (!rutaImagen) {
+        celda.textContent = "Sin foto";
+        fila.appendChild(celda);
+        return;
+    }
+
+    const imagen = document.createElement("img");
+
+    imagen.src = rutaImagen;
+    imagen.alt = `Foto de ${plato.nombre_plato}`;
+    imagen.className = "imagen-plato";
+    imagen.loading = "lazy";
+
+    // Show a fallback if the image cannot be loaded.
+    imagen.addEventListener("error", function () {
+        celda.textContent = "Sin foto";
+    }, { once: true });
+
+    celda.appendChild(imagen);
+    fila.appendChild(celda);
+
+}
+
+
 function mostrarPlatos(platos) {
 
     // Remove the previous search results.
@@ -326,9 +380,10 @@ function mostrarPlatos(platos) {
 
         const fila = document.createElement("tr");
 
+        // Dish photograph.
+        crearCeldaImagen(fila, plato);
 
         // Dish ID.
-
         crearCelda(fila, plato.plato_id);
 
 

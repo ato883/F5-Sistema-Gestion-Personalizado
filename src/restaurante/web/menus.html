@@ -1,0 +1,161 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Restaurante Autoservicio - Menús</title>
+
+    <link rel="stylesheet" href="/web/menus.css">
+</head>
+
+<body>
+
+    <!-- PAGE HEADER -->
+    <header class="page-header">
+
+        <h1>Restaurante Autoservicio</h1>
+
+        <p>Consulta de menús</p>
+
+    <nav>
+        <a href="/web/">Inicio</a>
+
+        <a href="/web/platos.html">Platos</a>
+
+        <a href="/web/menus.html" aria-current="page">
+            Menús
+        </a>
+    </nav>
+
+    </header>
+
+
+    <main>
+
+        <!-- PAGE INTRODUCTION -->
+        <section class="page-intro">
+
+            <h2>Nuestros menús</h2>
+
+            <p>
+                Descubre nuestros menús y sus cuatro componentes:
+                entrante, principal, postre y bebida.
+            </p>
+
+        </section>
+
+
+        <!-- SEARCH FILTERS -->
+        <section class="menu-filtros">
+
+            <h2>Filtros de búsqueda</h2>
+
+            <div class="filter-group">
+
+                <label for="menu-activo">
+                    Disponibilidad:
+                </label>
+
+                <select id="menu-activo">
+
+                    <option value="">Todos los menús</option>
+
+                    <option value="1">Activos</option>
+
+                    <option value="0">Inactivos</option>
+
+                </select>
+
+
+                <label for="limit-menus">
+                    Resultados por página:
+                </label>
+
+                <select id="limit-menus">
+
+                    <option value="3">3</option>
+
+                    <option value="6" selected>6</option>
+
+                    <option value="10">10</option>
+
+                    <option value="20">20</option>
+
+                </select>
+
+
+                <button id="btn-consultar-menus" type="button">
+                    Consultar
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- QUERY MESSAGES -->
+        <section class="menu-status" aria-live="polite">
+
+            <p id="mensaje-menus">
+                Preparando consulta...
+            </p>
+
+            <p id="total-menus"></p>
+
+        </section>
+
+
+        <!-- MENU CARDS -->
+        <section class="menu-resultados">
+
+            <h2>Listado de menús</h2>
+
+            <div id="tarjetas-menus" class="menu-grid">
+
+                <!-- JavaScript will generate menu cards here. -->
+
+            </div>
+
+        </section>
+
+
+        <!-- PAGINATION -->
+        <section class="menu-paginacion">
+
+            <button
+                id="btn-anterior-menus"
+                type="button"
+                disabled>
+                Anterior
+            </button>
+
+            <span id="pagina-menus">Página 1</span>
+
+            <button
+                id="btn-siguiente-menus"
+                type="button"
+                disabled>
+                Siguiente
+            </button>
+
+        </section>
+
+    </main>
+
+
+    <!-- PAGE FOOTER -->
+    <footer>
+
+        <p>Proyecto Equipo 2 - Factoría F5</p>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="/web/menus.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,27 @@
+
+# Git files
+.git
+.gitignore
+
+# Python virtual environments
+.venv/
+venv/
+
+# Private credentials
+.env
+
+# Python temporary files
+__pycache__/
+*.py[cod]
+
+# Testing and linting cache
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Documentation not required in the application image
+docs/
+
+# Tests are not required to run the application
+tests/
