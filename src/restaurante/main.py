@@ -34,22 +34,21 @@
 
 # FastAPI permite crear la aplicación principal.
 
-from fastapi import FastAPI
 from pathlib import Path
-from fastapi.staticfiles import StaticFiles
 
+from fastapi import FastAPI
+from fastapi.staticfiles import StaticFiles
 
 # Importamos el router que contiene los endpoints de platos.
 #
 # Utilizamos un alias para distinguirlo de los futuros
 # routers de menús, clientes, pedidos, pagos, etc.
-
 from restaurante.api.routes.platos import router as platos_router
-
 
 # ============================================================
 # 2. CREAR Y CONFIGURAR LA APLICACIÓN
 # ============================================================
+
 
 def create_app() -> FastAPI:
     """
@@ -76,9 +75,8 @@ def create_app() -> FastAPI:
     app = FastAPI(
         title="API - Restaurante Autoservicio",
         description="Sistema de gestión de un restaurante.",
-        version="0.1.0"
+        version="0.1.0",
     )
-
 
     # --------------------------------------------------------
     # PASO 2. REGISTRAR LOS ROUTERS
@@ -91,7 +89,7 @@ def create_app() -> FastAPI:
     # no estarán disponibles al iniciar el servidor.
 
     app.include_router(platos_router)
-        # --------------------------------------------------------
+    # --------------------------------------------------------
     # FRONTEND - STATIC FILES CONFIGURATION
     # --------------------------------------------------------
     #
@@ -116,12 +114,7 @@ def create_app() -> FastAPI:
 
     web_directory = Path(__file__).resolve().parent / "web"
 
-    app.mount(
-        "/web",
-        StaticFiles(directory=web_directory, html=True),
-        name="web"
-    )
-
+    app.mount("/web", StaticFiles(directory=web_directory, html=True), name="web")
 
     # --------------------------------------------------------
     # FUTUROS ROUTERS
@@ -146,7 +139,6 @@ def create_app() -> FastAPI:
     #
     # --------------------------------------------------------
 
-
     # --------------------------------------------------------
     # PASO 3. COMPROBAR EL ESTADO DEL SERVIDOR
     # --------------------------------------------------------
@@ -162,11 +154,7 @@ def create_app() -> FastAPI:
 
     @app.get("/", tags=["Sistema"])
     def comprobar_servidor():
-        return {
-            "mensaje": "API del restaurante en funcionamiento",
-            "estado": "OK"
-        }
-
+        return {"mensaje": "API del restaurante en funcionamiento", "estado": "OK"}
 
     # --------------------------------------------------------
     # PASO 4. DEVOLVER LA APLICACIÓN CONFIGURADA

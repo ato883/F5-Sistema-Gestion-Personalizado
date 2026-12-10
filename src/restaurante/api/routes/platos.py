@@ -49,21 +49,13 @@
 
 from fastapi import APIRouter, HTTPException
 
+# Importamos las excepciones personalizadas del Backend
+# que necesitamos gestionar desde este endpoint.
+from restaurante.core.exceptions import DatabaseError, ValidationError
 
 # Importamos la función ya implementada en el Backend.
 # No necesitamos volver a implementar su lógica.
-
 from restaurante.repositories import ver_platos
-
-
-# Importamos las excepciones personalizadas del Backend
-# que necesitamos gestionar desde este endpoint.
-
-from restaurante.core.exceptions import (
-    ValidationError,
-    DatabaseError
-)
-
 
 # ============================================================
 # 2. CONFIGURACIÓN DEL ROUTER
@@ -79,10 +71,7 @@ from restaurante.core.exceptions import (
 # Agrupa visualmente los endpoints en la documentación
 # automática de Swagger.
 
-router = APIRouter(
-    prefix="/platos",
-    tags=["Platos"]
-)
+router = APIRouter(prefix="/platos", tags=["Platos"])
 
 
 # ============================================================
@@ -151,12 +140,10 @@ router = APIRouter(
 # Como el router ya tiene el prefijo "/platos",
 # no necesitamos repetirlo en el decorador.
 
+
 @router.get("")
 def listar_platos(
-    tipo: str | None = None,
-    disponible: int | None = None,
-    limit: int = 10,
-    offset: int = 0
+    tipo: str | None = None, disponible: int | None = None, limit: int = 10, offset: int = 0
 ):
     """
     Consulta los platos registrados en el restaurante.
@@ -166,7 +153,6 @@ def listar_platos(
     """
 
     try:
-
         # ----------------------------------------------------
         # PASO 1. RECIBIR LOS PARÁMETROS DEL CLIENTE
         # ----------------------------------------------------
@@ -183,7 +169,6 @@ def listar_platos(
         # disponible = 1
         # limit = 10
         # offset = 0
-
 
         # ----------------------------------------------------
         # PASO 2. LLAMAR A LA FUNCIÓN DEL BACKEND
@@ -202,13 +187,7 @@ def listar_platos(
         # La API no necesita conocer los detalles internos
         # de la implementación de esta función.
 
-        resultado = ver_platos(
-            tipo=tipo,
-            disponible=disponible,
-            limit=limit,
-            offset=offset
-        )
-
+        resultado = ver_platos(tipo=tipo, disponible=disponible, limit=limit, offset=offset)
 
         # ----------------------------------------------------
         # PASO 3. DEVOLVER EL RESULTADO AL CLIENTE
@@ -224,26 +203,19 @@ def listar_platos(
 
         return resultado
 
-
     # --------------------------------------------------------
     # PASO 4. GESTIONAR LAS EXCEPCIONES DEL BACKEND
     # --------------------------------------------------------
 
     except ValidationError as e:
-
         # El Backend ha detectado algún parámetro no válido.
         #
         # Convertimos la excepción de Python en una
         # respuesta HTTP 400 para informar al cliente.
 
-        raise HTTPException(
-            status_code=400,
-            detail=str(e)
-        ) from e
-
+        raise HTTPException(status_code=400, detail=str(e)) from e
 
     except DatabaseError as e:
-
         # Se ha producido un error relacionado con
         # la base de datos.
         #
@@ -252,10 +224,7 @@ def listar_platos(
         # Por seguridad, no enviamos al cliente los detalles
         # técnicos internos de MySQL.
 
-        raise HTTPException(
-            status_code=500,
-            detail="Error interno de base de datos."
-        ) from e
+        raise HTTPException(status_code=500, detail="Error interno de base de datos.") from e
 
 
 # ============================================================
