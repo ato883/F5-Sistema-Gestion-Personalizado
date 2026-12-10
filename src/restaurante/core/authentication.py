@@ -46,20 +46,16 @@
 
 
 import mysql.connector
-
 from argon2 import PasswordHasher
-from argon2.exceptions import VerifyMismatchError
-from argon2.exceptions import VerificationError, InvalidHashError
-
-from restaurante.database.connection import get_connection
+from argon2.exceptions import InvalidHashError, VerificationError, VerifyMismatchError
 
 from restaurante.core.exceptions import (
-    ValidationError,
-    RestauranteError,
     AuthenticationError,
     DatabaseError,
+    RestauranteError,
+    ValidationError,
 )
-
+from restaurante.database.connection import get_connection
 
 # ============================================================
 # MÓDULO 01 — GESTIÓN SEGURA DE CONTRASEÑAS
@@ -165,9 +161,7 @@ def verify_password(password, password_hash):
     except (VerificationError, InvalidHashError) as e:
         # 4. Error interno durante la verificación del hash.
 
-        raise RestauranteError(
-            "No se ha podido verificar la contraseña."
-        ) from e
+        raise RestauranteError("No se ha podido verificar la contraseña.") from e
 
 
 # ============================================================
@@ -197,14 +191,13 @@ def verify_password(password, password_hash):
 # Su objetivo es reducir las diferencias de tiempo entre
 # un correo inexistente y una contraseña incorrecta.
 
-_dummy_password_hash = password_hasher.hash(
-    "Restaurante-Dummy-Password-No-Login"
-)
+_dummy_password_hash = password_hasher.hash("Restaurante-Dummy-Password-No-Login")
 
 
 # ------------------------------------------------------------
 # 02.01 — AUTENTICACIÓN DE UN USUARIO
 # ------------------------------------------------------------
+
 
 def autenticar_usuario(email, password):
     """
@@ -264,30 +257,20 @@ def autenticar_usuario(email, password):
     # 1. Validar el correo electrónico.
 
     if not isinstance(email, str) or not email.strip():
-        raise ValidationError(
-            "Correo electrónico no válido."
-        )
+        raise ValidationError("Correo electrónico no válido.")
 
     email = email.strip().lower()
 
     if len(email) > 254:
-        raise ValidationError(
-            "Correo electrónico no válido."
-        )
+        raise ValidationError("Correo electrónico no válido.")
 
     # 2. Validar la contraseña.
     #
     # No se modifica la contraseña original.
     # No se aplica strip() al valor almacenado.
 
-    if (
-        not isinstance(password, str)
-        or not password.strip()
-        or len(password) > 128
-    ):
-        raise ValidationError(
-            "Contraseña no válida."
-        )
+    if not isinstance(password, str) or not password.strip() or len(password) > 128:
+        raise ValidationError("Contraseña no válida.")
 
     # 3. Inicializar los recursos de conexión.
 
@@ -295,7 +278,6 @@ def autenticar_usuario(email, password):
     cursor = None
 
     try:
-
         # 4. Establecer la conexión a MySQL.
 
         conexion = get_connection()
@@ -324,15 +306,11 @@ def autenticar_usuario(email, password):
         usuario = cursor.fetchone()
 
     except mysql.connector.Error as e:
-
         # 7. Gestionar errores internos de MySQL.
 
-        raise DatabaseError(
-            "No se ha podido autenticar al usuario."
-        ) from e
+        raise DatabaseError("No se ha podido autenticar al usuario.") from e
 
     finally:
-
         # 8. Liberar los recursos de conexión.
         #
         # La conexión no es necesaria durante
@@ -351,27 +329,16 @@ def autenticar_usuario(email, password):
     # las diferencias de tiempo de respuesta.
 
     if usuario is None:
+        verify_password(password, _dummy_password_hash)
 
-        verify_password(
-            password,
-            _dummy_password_hash
-        )
-
-        raise AuthenticationError(
-            "Email o contraseña incorrectos."
-        )
+        raise AuthenticationError("Email o contraseña incorrectos.")
 
     # 10. Verificar la contraseña recibida.
 
-    password_correcta = verify_password(
-        password,
-        usuario["password_hash"]
-    )
+    password_correcta = verify_password(password, usuario["password_hash"])
 
     if not password_correcta:
-        raise AuthenticationError(
-            "Email o contraseña incorrectos."
-        )
+        raise AuthenticationError("Email o contraseña incorrectos.")
 
     # 11. Comprobar la coherencia entre el rol
     # y el perfil asociado al usuario.
@@ -379,27 +346,16 @@ def autenticar_usuario(email, password):
     rol = usuario["rol"]
 
     if rol == "cliente":
-
-        perfil_valido = (
-            usuario["cliente_id"] is not None
-            and usuario["empleado_id"] is None
-        )
+        perfil_valido = usuario["cliente_id"] is not None and usuario["empleado_id"] is None
 
     elif rol in ("empleado", "admin"):
-
-        perfil_valido = (
-            usuario["empleado_id"] is not None
-            and usuario["cliente_id"] is None
-        )
+        perfil_valido = usuario["empleado_id"] is not None and usuario["cliente_id"] is None
 
     else:
-
         perfil_valido = False
 
     if not perfil_valido:
-        raise RestauranteError(
-            "No se ha podido autenticar al usuario."
-        )
+        raise RestauranteError("No se ha podido autenticar al usuario.")
 
     # 12. Devolver únicamente los datos necesarios
     # para identificar al usuario autenticado.
@@ -411,7 +367,5 @@ def autenticar_usuario(email, password):
         "email": usuario["email"],
         "rol": usuario["rol"],
         "cliente_id": usuario["cliente_id"],
-        "empleado_id": usuario["empleado_id"]
+        "empleado_id": usuario["empleado_id"],
     }
-
-

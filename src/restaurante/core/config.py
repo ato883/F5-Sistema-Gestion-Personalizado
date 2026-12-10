@@ -1,6 +1,7 @@
 """Configuración centralizada de la aplicación."""
 
 import os
+
 from dotenv import load_dotenv
 
 load_dotenv(interpolate=False)
